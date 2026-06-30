@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Football Pulse - Landing Page Bong Da</title>
+    <meta
+      name="description"
+      content="Football Pulse - Landing page bong da voi lich thi dau, thong ke noi bat va tin tuc moi nhat."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07110a;
+        --bg-soft: #0d1e12;
+        --card: rgba(14, 39, 23, 0.7);
+        --line: rgba(157, 255, 190, 0.24);
+        --text: #ecffee;
+        --muted: #b8d8c0;
+        --primary: #3bf074;
+        --accent: #f2c94c;
+        --danger: #ff5a5f;
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        --radius: 20px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        font-family: "DM Sans", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 12% 18%, rgba(59, 240, 116, 0.16), transparent 36%),
+          radial-gradient(circle at 87% 12%, rgba(242, 201, 76, 0.13), transparent 34%),
+          radial-gradient(circle at 52% 86%, rgba(59, 240, 116, 0.1), transparent 40%),
+          repeating-linear-gradient(
+            -35deg,
+            rgba(143, 255, 174, 0.045) 0,
+            rgba(143, 255, 174, 0.045) 2px,
+            transparent 2px,
+            transparent 12px
+          ),
+          var(--bg);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 2.4rem));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(10px);
+        background: rgba(3, 10, 5, 0.68);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.85rem;
+        letter-spacing: 0.08em;
+      }
+
+      .badge {
+        display: inline-flex;
+        width: 38px;
+        height: 38px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: #09150a;
+        background: conic-gradient(from 20deg, var(--primary), #7cff9d, var(--accent), var(--primary));
+        box-shadow: 0 0 0 3px rgba(66, 255, 128, 0.2);
+      }
+
+      .menu {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .menu a {
+        color: var(--muted);
+        font-size: 0.97rem;
+        transition: color 0.25s ease;
+      }
+
+      .menu a:hover {
+        color: var(--text);
+      }
+
+      .cta {
+        border: 0;
+        padding: 0.72rem 1rem;
+        border-radius: 999px;
+        font-weight: 700;
+        cursor: pointer;
+        color: #07200f;
+        background: linear-gradient(140deg, var(--primary), #9dffbe);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 28px rgba(59, 240, 116, 0.24);
+      }
+
+      .hero {
+        padding: 3.5rem 0 2.2rem;
+        display: grid;
+        gap: 1.5rem;
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: stretch;
+      }
+
+      .panel,
+      .card,
+      .schedule,
+      .newsletter {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: linear-gradient(170deg, rgba(27, 59, 37, 0.78), rgba(8, 22, 13, 0.9));
+        box-shadow: var(--shadow);
+      }
+
+      .panel {
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .panel::after {
+        content: "";
+        position: absolute;
+        right: -120px;
+        top: -90px;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(242, 201, 76, 0.25), transparent 70%);
+        pointer-events: none;
+      }
+
+      .kicker {
+        display: inline-flex;
+        padding: 0.35rem 0.72rem;
+        border-radius: 999px;
+        border: 1px solid rgba(157, 255, 190, 0.42);
+        color: #ceffdb;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+
+      h1 {
+        margin-top: 0.95rem;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2.9rem, 8vw, 5.3rem);
+        line-height: 0.96;
+        letter-spacing: 0.03em;
+      }
+
+      .accent {
+        color: var(--accent);
+      }
+
+      .lead {
+        margin-top: 1rem;
+        color: var(--muted);
+        max-width: 58ch;
+      }
+
+      .hero-actions {
+        margin-top: 1.3rem;
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .ghost {
+        border: 1px solid rgba(236, 255, 238, 0.28);
+        color: var(--text);
+        background: transparent;
+      }
+
+      .stats {
+        margin-top: 1.5rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.8rem;
+      }
+
+      .card {
+        padding: 1.1rem;
+      }
+
+      .card p {
+        margin: 0;
+      }
+
+      .metric {
+        font-size: 1.65rem;
+        font-weight: 800;
+        color: #fcffdf;
+      }
+
+      .label {
+        margin-top: 0.3rem;
+        font-size: 0.85rem;
+        color: #add8ba;
+      }
+
+      .side {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .schedule {
+        padding: 1.2rem;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0.72rem 0;
+        border-bottom: 1px dashed rgba(172, 232, 193, 0.22);
+      }
+
+      .row:last-child {
+        border-bottom: 0;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        font-size: 0.72rem;
+        color: #d6ffe3;
+      }
+
+      .teams {
+        font-size: 0.95rem;
+      }
+
+      .clock {
+        font-weight: 700;
+        color: #f7ffcb;
+      }
+
+      .news-grid {
+        margin: 2rem 0;
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .news {
+        padding: 1rem;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(10, 29, 17, 0.95), rgba(5, 15, 9, 0.95));
+      }
+
+      .news h3 {
+        font-size: 1.05rem;
+      }
+
+      .news p {
+        margin: 0.55rem 0 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .newsletter {
+        margin: 1.4rem 0 2.8rem;
+        padding: 1.3rem;
+        display: flex;
+        gap: 0.85rem;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .form {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+
+      .form input {
+        width: 250px;
+        max-width: 100%;
+        padding: 0.72rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid rgba(200, 255, 218, 0.3);
+        outline: none;
+        color: var(--text);
+        background: rgba(0, 0, 0, 0.22);
+      }
+
+      .form input::placeholder {
+        color: #a7c5b1;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 1rem 0 2rem;
+        color: #b6d2bd;
+        font-size: 0.9rem;
+        text-align: center;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        animation: rise 0.7s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+      }
+
+      .d1 {
+        animation-delay: 0.1s;
+      }
+
+      .d2 {
+        animation-delay: 0.2s;
+      }
+
+      .d3 {
+        animation-delay: 0.32s;
+      }
+
+      .d4 {
+        animation-delay: 0.45s;
+      }
+
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .news-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .menu {
+          display: none;
+        }
+
+        .panel,
+        .schedule,
+        .newsletter {
+          padding: 1rem;
+          border-radius: 14px;
+        }
+
+        .news-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .form {
+          width: 100%;
+        }
+
+        .form input {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap nav">
+        <div class="brand">
+          <span class="badge">&#9917;</span>
+          <span>Football Pulse</span>
+        </div>
+        <nav class="menu">
+          <a href="#fixtures">Lich dau</a>
+          <a href="#news">Tin nong</a>
+          <a href="#subscribe">Dang ky</a>
+        </nav>
+        <button class="cta">Mua ve ngay</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <article class="panel reveal d1">
+          <span class="kicker">Matchday 28</span>
+          <h1>
+            Song Cung <span class="accent">Nhip Dap</span><br />
+            Bong Da Chau Au
+          </h1>
+          <p class="lead">
+            Cap nhat ket qua truc tiep, lich thi dau cuoi tuan va thong ke chi tiet cua cac doi bong ban yeu thich.
+            Tat ca trong mot trang duy nhat.
+          </p>
+          <div class="hero-actions">
+            <button class="cta">Xem lich ngay</button>
+            <button class="cta ghost">Top ghi ban</button>
+          </div>
+          <div class="stats">
+            <div class="card reveal d2">
+              <p class="metric">326</p>
+              <p class="label">Tran da cap nhat thang nay</p>
+            </div>
+            <div class="card reveal d3">
+              <p class="metric">142K</p>
+              <p class="label">Fan theo doi moi tuan</p>
+            </div>
+            <div class="card reveal d4">
+              <p class="metric">98%</p>
+              <p class="label">Du lieu thong ke theo thoi gian thuc</p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="side" id="fixtures">
+          <div class="schedule reveal d2">
+            <h2>Tran Dau Sap Dien Ra</h2>
+            <div class="row">
+              <span class="tag">EPL</span>
+              <span class="teams">Arsenal vs Liverpool</span>
+              <span class="clock">20:00</span>
+            </div>
+            <div class="row">
+              <span class="tag">UCL</span>
+              <span class="teams">Real Madrid vs Inter</span>
+              <span class="clock">02:00</span>
+            </div>
+            <div class="row">
+              <span class="tag">SA</span>
+              <span class="teams">Milan vs Napoli</span>
+              <span class="clock">01:45</span>
+            </div>
+            <div class="row">
+              <span class="tag">LL</span>
+              <span class="teams">Barca vs Sevilla</span>
+              <span class="clock">22:15</span>
+            </div>
+          </div>
+
+          <div class="schedule reveal d3">
+            <h2>Phong Do Gan Day</h2>
+            <div class="row">
+              <span class="tag">MCI</span>
+              <span class="teams">W-W-D-W-W</span>
+              <span class="clock" style="color: var(--primary)">+13</span>
+            </div>
+            <div class="row">
+              <span class="tag">PSG</span>
+              <span class="teams">W-L-W-D-W</span>
+              <span class="clock" style="color: var(--accent)">+8</span>
+            </div>
+            <div class="row">
+              <span class="tag">BVB</span>
+              <span class="teams">D-W-W-L-W</span>
+              <span class="clock" style="color: #d7ff9d">+6</span>
+            </div>
+            <div class="row">
+              <span class="tag">JUV</span>
+              <span class="teams">L-W-D-W-L</span>
+              <span class="clock" style="color: var(--danger)">-2</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="news-grid" id="news">
+        <article class="news reveal d2">
+          <h3>Top 5 Ban Thang Dep Nhat Tuan</h3>
+          <p>
+            Nhung cu sut xa va pha vo le dep mat duoc binh chon boi cong dong Football Pulse.
+          </p>
+        </article>
+        <article class="news reveal d3">
+          <h3>3 Cau Thu Tre Bung No</h3>
+          <p>
+            Phan tich chi so xG, kha nang dut diem va tam anh huong cua cac tai nang duoi 21 tuoi.
+          </p>
+        </article>
+        <article class="news reveal d4">
+          <h3>Chien Thuat Pressing Hien Dai</h3>
+          <p>
+            Giai ma cach cac CLB lon khong che khu trung tuyen va tao suc ep ngay khi mat bong.
+          </p>
+        </article>
+      </section>
+
+      <section class="newsletter reveal d4" id="subscribe">
+        <div>
+          <h2>Dang Ky Nhan Ban Tin Bong Da Moi Ngay</h2>
+          <p class="lead" style="margin-top: 0.5rem">
+            Tong hop ket qua, thong ke va diem nhan chien thuat truoc 8:00 sang moi ngay.
+          </p>
+        </div>
+        <form class="form" action="#" method="post">
+          <input type="email" name="email" placeholder="Nhap email cua ban" required />
+          <button class="cta" type="submit">Dang ky mien phi</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      Football Pulse © 2026 • Song dong, chinh xac va day cam xuc cho fan bong da.
+    </footer>
+  </body>
+</html>
